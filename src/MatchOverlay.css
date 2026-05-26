@@ -1,0 +1,148 @@
+.matchOverlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(255,215,0,0.15) 0%, rgba(13,11,6,0.97) 70%);
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: overlayIn 0.35s ease;
+    padding: 20px;
+}
+@keyframes overlayIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Partículas */
+.matchOverlay__particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.matchOverlay__particles span {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatParticle 3.5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.4s);
+    left: calc(var(--i) * 13%);
+    top: 105%;
+    opacity: 0;
+}
+@keyframes floatParticle {
+    0%   { top: 105%; opacity: 0;   transform: scale(0.6) rotate(0deg); }
+    15%  {             opacity: 0.9; }
+    85%  {             opacity: 0.3; }
+    100% { top: -10%;  opacity: 0;   transform: scale(1.2) rotate(360deg); }
+}
+
+/* Card central */
+.matchOverlay__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+    animation: cardPop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+    max-width: 340px;
+    width: 100%;
+}
+@keyframes cardPop {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+.matchOverlay__eyebrow {
+    font-size: 0.85rem;
+    color: rgba(255,215,0,0.6);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.matchOverlay__title {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FFD700 0%, #C8920A 60%, #FFD700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+    line-height: 1;
+    margin: 0;
+}
+
+.matchOverlay__sub {
+    font-size: 1rem;
+    color: var(--cream-dim);
+}
+.matchOverlay__sub strong { color: var(--cream); }
+
+/* Fotos */
+.matchOverlay__photos {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 8px 0;
+}
+
+.matchOverlay__photoWrap {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 2px rgba(255,215,0,0.2), 0 8px 30px rgba(0,0,0,0.6);
+}
+.matchOverlay__photoWrap--left  { transform: translateX(14px) rotate(-4deg); }
+.matchOverlay__photoWrap--right { transform: translateX(-14px) rotate(4deg);  }
+.matchOverlay__photoWrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.matchOverlay__heart {
+    font-size: 2rem;
+    z-index: 1;
+    animation: heartBeat 0.8s ease infinite;
+    filter: drop-shadow(0 0 10px rgba(255,50,50,0.7));
+}
+@keyframes heartBeat {
+    0%,100% { transform: scale(1);    }
+    50%     { transform: scale(1.25); }
+}
+
+/* Botones */
+.matchOverlay__btnChat {
+    width: 100%;
+    padding: 15px;
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(135deg, #FFD700, #C8920A);
+    color: var(--obsidian);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(200,146,10,0.5);
+    transition: transform 0.15s, box-shadow 0.2s;
+}
+.matchOverlay__btnChat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(255,215,0,0.5);
+}
+
+.matchOverlay__btnKeep {
+    background: transparent;
+    border: 1.5px solid rgba(255,215,0,0.2);
+    color: var(--cream-dim);
+    padding: 13px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+.matchOverlay__btnKeep:hover { background: rgba(255,215,0,0.07); }

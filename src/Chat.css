@@ -1,26 +1,102 @@
-.chat{
+.chat {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 20px;
-    height: 70px;
-    border-bottom: 1px solid #f6f6f6;
-}
-a{
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,215,0,0.07);
+    background: var(--obsidian);
+    transition: background 0.2s;
+    cursor: pointer;
     text-decoration: none;
-    color: inherit;
 }
-.chat__details{
+.chat:hover { background: var(--obsidian-2); }
+.chat--closed { opacity: 0.6; }
+
+.chat__avatarWrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.chat__image {
+    border: 2px solid rgba(255,215,0,0.3) !important;
+    width: 52px !important;
+    height: 52px !important;
+}
+
+.chat__badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    background: var(--gold);
+    color: var(--obsidian);
+    font-size: 0.65rem;
+    font-weight: 800;
+    border-radius: 10px;
+    padding: 2px 5px;
+    min-width: 18px;
+    text-align: center;
+    line-height: 1.4;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.chat__details {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.chat__topRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.chat__topRow h2 {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--cream);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     flex: 1;
 }
 
-.chat__details > p{
-    color: gray;
+.chat__timestamp {
+    font-size: 0.72rem;
+    color: rgba(255,215,0,0.4);
+    flex-shrink: 0;
 }
 
-.chat__timestamp{
-    color: lightgray ;
+.chat__bottomRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
-.chat__image{
-    margin-right: 20px;
+
+.chat__preview {
+    font-size: 0.83rem;
+    color: var(--cream-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.chat__closedTag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: rgba(204,68,68,0.8);
+    border: 1px solid rgba(204,68,68,0.3);
+    border-radius: 6px;
+    padding: 2px 6px;
+    flex-shrink: 0;
+}
+
+.chat__originTag {
+    font-size: 0.7rem;
+    color: rgba(255,215,0,0.45);
+    font-weight: 600;
 }

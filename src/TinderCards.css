@@ -1,29 +1,194 @@
-.card{
+.tinderCards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 3vh;
+    background: var(--obsidian);
+    min-height: calc(100vh - 60px);
+}
+
+.tinderCards__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    width: 90vw;
+    max-width: 380px;
+}
+
+.tinderCards__loading {
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: 600;
+    opacity: 0.7;
+    animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.9; } }
+
+.tinderCards__cardContainer {
     position: relative;
-    width: 600px;
-    padding: 20px;
-    max-width: 85vw;
-    height: 50vh;
+    width: 90vw;
+    max-width: 380px;
+    height: 52vh;
+}
+
+.swipe { position: absolute; width: 100%; }
+
+.card {
+    position: relative;
+    width: 100%;
+    height: 52vh;
     border-radius: 20px;
-    -webkit-border-radius: 20px;
-    -moz-border-radius: 20px;
-    -ms-border-radius: 20px;
-    -o-border-radius: 20px;
     background-size: cover;
     background-position: center;
-    box-shadow: 0px 18px 53px 0px rgba(0,0,0,0.3);
+    box-shadow:
+        0 0 0 1px rgba(255,215,0,0.2),
+        0 12px 40px rgba(0,0,0,0.7);
+    overflow: hidden;
 }
-.card > h3{
+
+.card__info {
     position: absolute;
-    bottom: 10px;
-    left: 10px;
-    color: white;
+    bottom: 0; left: 0; right: 0;
+    padding: 18px 18px 20px;
+    background: linear-gradient(transparent, rgba(10,8,0,0.88));
+    border-radius: 0 0 20px 20px;
 }
-.tinderCards__cardContainer{
+
+.card__nameRow {
     display: flex;
-    justify-content: center;
-    margin-top: 5vh;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 5px;
 }
-.swipe{
-    position: absolute;
+
+.card__name {
+    font-size: 1.55rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--cream);
+}
+
+.card__age {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: rgba(245,239,220,0.85);
+}
+
+.card__carrera {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: rgba(245,239,220,0.8);
+    margin-bottom: 6px;
+}
+
+.card__schoolIcon {
+    font-size: 1rem !important;
+    color: var(--gold) !important;
+}
+
+.card__semestre {
+    font-size: 0.78rem;
+    color: var(--gold);
+    background: rgba(255,215,0,0.12);
+    border: 1px solid rgba(255,215,0,0.3);
+    padding: 3px 10px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 2px;
+}
+
+/* ── Card action buttons ── */
+.card__btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.card__btnProfile,
+.card__dmBtn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: inherit;
+}
+
+.card__btnProfile {
+    background: rgba(245,239,220,0.1);
+    border: 1px solid rgba(245,239,220,0.25);
+    color: var(--cream-dim);
+}
+.card__btnProfile:hover {
+    background: rgba(245,239,220,0.18);
+    transform: scale(1.04);
+}
+
+.card__dmBtn {
+    background: rgba(255,215,0,0.12);
+    border: 1px solid rgba(255,215,0,0.35);
+    color: var(--gold);
+}
+.card__dmBtn:hover {
+    background: rgba(255,215,0,0.22);
+    transform: scale(1.04);
+}
+
+/* ── Match banner ── */
+.tinderCards__matchBanner {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #FFD700, #C8920A);
+    color: #0D0B06;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.5);
+    z-index: 999;
+    animation: matchPop 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+    white-space: nowrap;
+}
+
+@keyframes matchPop {
+    from { transform: translateX(-50%) scale(0.6); opacity: 0; }
+    to   { transform: translateX(-50%) scale(1);   opacity: 1; }
+}
+
+/* ── Empty state ── */
+.tinderCards__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52vh;
+    color: var(--cream-dim);
+}
+
+.tinderCards__empty span {
+    font-size: 3.5rem;
+}
+
+.tinderCards__empty p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin: 0;
+}
+
+.tinderCards__empty small {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
 }

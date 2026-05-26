@@ -1,37 +1,105 @@
 .swipeButtons {
     position: fixed;
-    bottom: 10vh;
+    bottom: 5vh;
+    left: 0;
+    right: 0;
     display: flex;
-    width: 100%;
-    justify-content: space-evenly;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 0 16px;
 }
 
-.swipeButtons .MuiIconButton-root {
-    background-color: #fff;
-    box-shadow: 0px 10px 53px 0px rgba(0, 0, 0, .3) !important;
+/* ── Base button ── */
+.swipeBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    cursor: pointer;
+    border-radius: 18px;
+    padding: 12px 10px 10px;
+    width: 68px;
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+    background: var(--obsidian-3);
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
-.swipeButtons__repeat {
-    padding: 3vw !important;
-    color: #f5b748 !important;
+.swipeBtn:hover {
+    transform: translateY(-4px) scale(1.07);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
 }
 
-.swipeButtons__left {
-    padding: 3vw !important;
-    color: #ec5e6f !important;
+.swipeBtn:active {
+    transform: scale(0.95);
 }
 
-.swipeButtons__star {
-    padding: 3vw !important;
-    color: #62b4f9 !important;
+.swipeBtn__emoji {
+    font-size: 1.7rem;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
 }
 
-.swipeButtons__right {
-    padding: 3vw !important;
-    color: #76e2b3 !important;
+.swipeBtn__label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(245, 239, 220, 0.7);
 }
 
-.swipeButtons__lightning {
-    padding: 3vw !important;
-    color: #915dd1 !important;
+/* ── Variantes ── */
+.btn--replay {
+    width: 60px;
 }
+.btn--replay:hover {
+    border-color: rgba(200, 146, 10, 0.5);
+    box-shadow: 0 8px 24px rgba(200, 146, 10, 0.2);
+}
+.btn--replay .swipeBtn__label { color: var(--gold-warm); }
+
+.btn--nope {
+    width: 64px;
+}
+.btn--nope:hover {
+    border-color: rgba(204, 68, 68, 0.5);
+    box-shadow: 0 8px 28px rgba(204, 68, 68, 0.25);
+}
+.btn--nope .swipeBtn__label { color: #CC4444; }
+
+/* Super like — botón central grande */
+.btn--super {
+    width: 76px;
+    padding: 16px 10px 12px;
+    background: linear-gradient(160deg, var(--obsidian-4), var(--obsidian-3));
+    border-color: rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 0 1px rgba(255,215,0,0.15), 0 8px 24px rgba(0,0,0,0.6);
+}
+.btn--super:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.35), 0 10px 30px rgba(0,0,0,0.6);
+}
+.btn--super .swipeBtn__emoji { font-size: 2rem; }
+.btn--super .swipeBtn__label { color: var(--gold); }
+
+.btn--like {
+    width: 64px;
+    border-color: rgba(255, 215, 0, 0.3);
+}
+.btn--like:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 28px rgba(255, 215, 0, 0.3);
+}
+.btn--like .swipeBtn__label { color: var(--gold); }
+
+.btn--chat {
+    width: 60px;
+}
+.btn--chat:hover {
+    border-color: rgba(200, 146, 10, 0.5);
+    box-shadow: 0 8px 24px rgba(200, 146, 10, 0.2);
+}
+.btn--chat .swipeBtn__label { color: var(--gold-warm); }

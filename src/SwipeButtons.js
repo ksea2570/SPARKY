@@ -1,32 +1,38 @@
 import React from "react";
 import "./SwipeButtons.css";
-import ReplayIcon from "@mui/icons-material/Replay";
-import CloseIcon from "@mui/icons-material/Close";
-import StarRateIcon from "@mui/icons-material/StarRate";
-import FavoriteIcon from "@mui/icons-material/Favorite";
-import FlashOnIcon from "@mui/icons-material/FlashOn";
-import { IconButton } from "@mui/material";
+import { useHistory } from "react-router-dom";
 
-function SwipeButtons() {
-  return (
-    <div className="swipeButtons">
-      <IconButton>
-        <ReplayIcon fontSize="large" className="swipeButtons__repeat" />
-      </IconButton>
-      <IconButton>
-        <CloseIcon fontSize="large" className="swipeButtons__left" />
-      </IconButton>
-      <IconButton>
-        <StarRateIcon fontSize="large" className="swipeButtons__star" />
-      </IconButton>
-      <IconButton>
-        <FavoriteIcon fontSize="large" className="swipeButtons__right" />
-      </IconButton>
-      <IconButton>
-        <FlashOnIcon fontSize="large" className="swipeButtons__lightning" />
-      </IconButton>
-    </div>
-  );
+const BUTTONS = [
+    { emoji: "↩️", label: "Volver",    action: "back",  cls: "btn--replay" },
+    { emoji: "❌", label: "No",         action: "left",  cls: "btn--nope"   },
+    { emoji: "⭐", label: "Super",      action: "up",    cls: "btn--super"  },
+    { emoji: "❤️", label: "Like",       action: "right", cls: "btn--like"   },
+    { emoji: "⚡", label: "Matches",    action: "chat",  cls: "btn--chat"   },
+];
+
+function SwipeButtons({ tinderRef }) {
+    const history = useHistory();
+
+    const handle = (action) => {
+        if (action === "back") tinderRef?.current?.goBack();
+        else if (action === "chat") history.push("/chat");
+        else tinderRef?.current?.swipe(action);
+    };
+
+    return (
+        <div className="swipeButtons">
+            {BUTTONS.map(({ emoji, label, action, cls }) => (
+                <button
+                    key={action}
+                    className={`swipeBtn ${cls}`}
+                    onClick={() => handle(action)}
+                >
+                    <span className="swipeBtn__emoji">{emoji}</span>
+                    <span className="swipeBtn__label">{label}</span>
+                </button>
+            ))}
+        </div>
+    );
 }
 
 export default SwipeButtons;

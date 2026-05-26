@@ -1,16 +1,55 @@
-*{
-  margin: 0;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+:root {
+    --obsidian:      #0D0B06;
+    --obsidian-2:    #1A1600;
+    --obsidian-3:    #251F08;
+    --obsidian-4:    #2E2810;
+    --gold:          #FFD700;
+    --gold-warm:     #C8920A;
+    --gold-dark:     #8B6914;
+    --gold-glow:     rgba(255, 215, 0, 0.15);
+    --gold-border:   rgba(255, 215, 0, 0.25);
+    --cream:         #F5EFDC;
+    --cream-dim:     rgba(245, 239, 220, 0.55);
+    --cream-faint:   rgba(245, 239, 220, 0.25);
+}
+
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--obsidian);
+    color: var(--cream);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Banner perfil incompleto */
+.incompleteBanner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(255,153,0,0.1);
+    border-bottom: 1px solid rgba(255,153,0,0.25);
+    font-size: 0.83rem;
+    color: rgba(255,200,80,0.9);
+    font-weight: 600;
+}
+.incompleteBanner__cta {
+    margin-left: auto;
+    color: var(--gold);
+    font-weight: 800;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
